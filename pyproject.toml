@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "makerscope"
+version = "0.1.0"
+description = "Where market making pays on Polymarket: effective vs realized spread, adverse selection, and the NEX / taker-delay natural experiments"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Akshit Nayyar" }]
+dependencies = ["numpy>=1.24"]
+keywords = ["polymarket", "market-making", "market-microstructure", "adverse-selection", "markouts", "prediction-markets"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+makerscope = "makerscope.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/makerscope"]
