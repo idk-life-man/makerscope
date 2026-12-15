@@ -86,7 +86,10 @@ def study(markets: list[Market], horizons=HORIZONS, n_boot: int = 300, seed: int
             sel = (mk.ts >= a) & (mk.ts < b)
             if not sel.any():
                 continue
-            days = (mk.ts[sel] // 86400).astype(int)
+            # clusters: hours for short-lived rolling markets (consecutive 15m
+            # markets share the same underlying path within an hour), days otherwise
+            width = 3600 if m.t_end is not None else 86400
+            days = (mk.ts[sel] // width).astype(int)
             for dday in np.unique(days):
                 s2 = np.flatnonzero(sel)[days == dday]
                 cid = (m.meta.get("series", m.key), int(dday))
@@ -138,7 +141,7 @@ def rank(markets: list[Market], horizon: int = 300, min_trades: int = 50) -> lis
 
 def format_study(res: dict) -> str:
     h = res["horizons"]
-    L = ["cents per share, size-weighted; [95% CI, cluster bootstrap over market-days]", ""]
+    L = ["cents per share, size-weighted; [95% CI, cluster bootstrap over market-hours (rolling) / market-days]", ""]
     L.append(f"{'group':<10} {'period':<12} {'trades':>8} {'taker paid':>18} "
              + " ".join(f"{'maker kept '+str(x//60)+'m':>20}" for x in h))
     for key, c in res["cells"].items():
