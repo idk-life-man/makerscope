@@ -15,6 +15,6 @@ For each taker trade at price p, direction d and reference mid m(t) (last fully 
 Size-weighted, cluster bootstrap over market-hours. NO-token trades are mapped to the YES side.
 
 ## Run it
-- Python: `pip install -e . && makerscope collect ... && makerscope study` (SQLite archive)
+- Python: `pip install -e . && makerscope collect --since 2026-12-08 --coins btc,eth,sol,xrp && makerscope study` (SQLite archive)
 - Browser (if your machine can't reach Polymarket's API directly): paste `browser/collector.js` into the console of a tab on data-api.polymarket.com, then `browser/study.js`.
 - 1-minute prices only live ~7 days on Polymarket, so collect as you go.
